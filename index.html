@@ -101,6 +101,25 @@ body[data-theme="light"] .comment{color:#087b4b}
 .cert-box label{font-size:13px;color:var(--muted)}
 .cert-box input{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:inherit;font-size:16px}
 .cert-btn{padding:13px 18px;border-radius:12px;border:0;font-weight:800;font-size:16px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--cyan));color:#fff}
+.env-tab{background:linear-gradient(90deg,#4a3b17,#3a2a55);color:#fff8e6;border:1px solid #9a7b2f;margin:0 0 10px}
+.env-tab.active{outline:2px solid var(--cyan)}
+#envContent h3{margin:26px 0 8px;color:var(--cyan);scroll-margin-top:150px}
+#envContent h4{margin:0 0 6px}
+#envContent code{background:var(--panel2);padding:1px 6px;border-radius:6px;font-size:.92em}
+.env-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.env-chips button{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:700;font-size:13px;cursor:pointer}
+.env-chips button:hover{border-color:var(--cyan)}
+.env-code{position:relative;background:#07101f;color:#c9f7df;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0 14px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.env-code .copy-btn{position:sticky;float:right;top:0;margin:-6px -8px 0 8px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:12px;cursor:pointer}
+.env-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.env-card{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:14px}
+.env-card p{margin:4px 0;font-size:14px;color:var(--muted)}
+.env-card .env-code{margin:8px 0 0}
+.env-table-wrap{overflow:auto}
+.env-table{border-collapse:collapse;width:100%;font-size:14px}
+.env-table th,.env-table td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+.env-table th{background:var(--panel2);color:var(--cyan)}
+.env-steps li{margin:10px 0}
 .quiz-score{font-size:clamp(38px,7vw,64px);font-weight:850;color:var(--cyan)}
 .quiz-controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
 .quiz-controls button,.quiz-mode{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel2);color:var(--text);cursor:pointer;font-weight:700}
@@ -120,7 +139,7 @@ body[data-theme="light"] .comment{color:#087b4b}
 </style></head>
 <body>
 <header><div class="top"><div class="brand"><div class="logo">🐍</div><div><div class="eyebrow">AI Simplified · Python Foundations</div><h1>Python Zero-to-Practice</h1><p>Learn one concept at a time · understand · run · move forward</p></div></div><div class="pill" id="lessonCount">60 guided lessons</div><label class="theme-picker">🎨 Theme <select id="themeSelect" aria-label="Choose color theme"><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="violet">Violet</option><option value="light">Light</option></select></label></div><div class="progress-wrap"><div class="track"><div class="bar" id="progress"></div></div><div class="progress-label" id="progressText">Lesson 1 of 1</div></div><div class="link-ticker" aria-label="Class links"><div class="ticker-track"><div class="ticker-set"><a href="https://srinipusuluri.github.io/Pylearn" target="_blank" rel="noopener noreferrer">Pylearn</a><a href="https://github.com/srinipusuluri/ai_books/blob/main/Python_Simplified_Pusuluri.pdf" target="_blank" rel="noopener noreferrer">Python Simplified (PDF)</a><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Python Tutorial (docs.python.org)</a><a href="https://jakevdp.github.io/PythonDataScienceHandbook/" target="_blank" rel="noopener noreferrer">Python Data Science Handbook</a><a href="https://srinipusuluri.github.io/PyMaster/" target="_blank" rel="noopener noreferrer">PyMaster</a><a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab</a><a href="https://srinipusuluri.github.io/AIWorld/" target="_blank" rel="noopener noreferrer">AIWorld</a><a href="https://docs.google.com/presentation/d/1bbuZ6w1Q6eDFr9DGX_4oP5xV4PAxC2D_P3lY_gdWLws/edit?slide=id.h100edb570a704d10_0_19#slide=id.h100edb570a704d10_0_19" target="_blank" rel="noopener noreferrer">Google Slides deck</a></div><div class="ticker-set" aria-hidden="true"><a tabindex="-1" href="https://srinipusuluri.github.io/Pylearn" target="_blank" rel="noopener noreferrer">Pylearn</a><a tabindex="-1" href="https://github.com/srinipusuluri/ai_books/blob/main/Python_Simplified_Pusuluri.pdf" target="_blank" rel="noopener noreferrer">Python Simplified (PDF)</a><a tabindex="-1" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Python Tutorial (docs.python.org)</a><a tabindex="-1" href="https://jakevdp.github.io/PythonDataScienceHandbook/" target="_blank" rel="noopener noreferrer">Python Data Science Handbook</a><a tabindex="-1" href="https://srinipusuluri.github.io/PyMaster/" target="_blank" rel="noopener noreferrer">PyMaster</a><a tabindex="-1" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab</a><a tabindex="-1" href="https://srinipusuluri.github.io/AIWorld/" target="_blank" rel="noopener noreferrer">AIWorld</a><a tabindex="-1" href="https://docs.google.com/presentation/d/1bbuZ6w1Q6eDFr9DGX_4oP5xV4PAxC2D_P3lY_gdWLws/edit?slide=id.h100edb570a704d10_0_19#slide=id.h100edb570a704d10_0_19" target="_blank" rel="noopener noreferrer">Google Slides deck</a></div></div></div></header>
-<div class="layout"><aside><button class="lesson-link intro-tab" id="introTab">✨ Introduction to Python</button><button class="lesson-link quiz-tab" id="quizTab">🧠 Python Quiz · 60 Questions</button><input class="search" id="search" placeholder="Find a Python topic…"><div id="nav"></div></aside>
+<div class="layout"><aside><button class="lesson-link intro-tab" id="introTab">✨ Introduction to Python</button><button class="lesson-link quiz-tab" id="quizTab">🧠 Python Quiz · 60 Questions</button><button class="lesson-link env-tab" id="envTab">🛠️ Environment Setup</button><input class="search" id="search" placeholder="Find a Python topic…"><div id="nav"></div></aside>
 <main><section class="hero"><span class="tag">Your interactive classroom</span><h2 id="title">Welcome to Python</h2><p id="subtitle">Choose a topic on the left or start with the first lesson. Read the explanation, inspect the comments, run the code, then press Next.</p></section>
 <div id="lessonContent"><section class="card"><h3>🎯 What this concept is about</h3><div class="explain" id="explanation"></div><div class="note" id="tip"></div></section>
 <section class="card"><div class="code-head"><h3>⌨️ Example code</h3><span>✏️ Click the code to edit it · then press Run</span></div><div class="code-legend"><span><i class="swatch" style="background:#ffd66b"></i>Lesson header comments</span><span><i class="swatch" style="background:#78dba8"></i>Inline teaching comments</span></div><pre><code id="code" contenteditable="plaintext-only" spellcheck="false" autocapitalize="off" aria-label="Editable Python code"></code></pre><div class="actions"><button class="run" id="run">▶ Run this code</button><button class="secondary" id="reset">↺ Restore example</button><span class="runner-status" id="status">Python engine loads when you run a lesson</span></div><div class="output-label">Live output</div><div class="output" id="output">Press “Run this code” to execute the example.</div></section>
@@ -167,6 +186,147 @@ body[data-theme="light"] .comment{color:#087b4b}
  <div class="quiz-progress"><div id="quizBar"></div></div>
  <div class="quiz-meta" id="quizProgressText">Question 1 of 60</div>
  <div id="quizStage"></div>
+</section>
+<section class="card" id="envContent" style="display:none">
+ <h2>🛠️ Environment Setup: where and how to run Python</h2>
+ <p class="explain">An <b>environment</b> is the place where your Python code runs, together with the Python version and the packages it can use. Pick one setup below, follow the steps once, and you can run every lesson on this site on your own computer or in the cloud.</p>
+ <div class="env-chips">
+  <button data-go="env-prep">✅ Prep checklist</button><button data-go="env-colab">☁️ Google Colab</button><button data-go="env-gemini">✨ Fix code with Gemini</button><button data-go="env-vscode">💻 VS Code + venv</button><button data-go="env-other">🧰 Other IDEs</button><button data-go="env-trouble">🩹 Troubleshooting</button>
+ </div>
+
+ <h3 id="env-prep">✅ Environment preparation: 10 steps</h3>
+ <ol class="intro-list env-steps">
+  <li><b>Install Python 3.</b> Download it from python.org (on Windows tick “Add python.exe to PATH”). Check it with <code>python --version</code> (use <code>python3 --version</code> on macOS/Linux).</li>
+  <li><b>Choose where to code.</b> Beginner and no install: Google Colab. Full control on your computer: VS Code or PyCharm. Data science notebooks: Jupyter or Colab.</li>
+  <li><b>Create a project folder</b>, for example <code>my-python-project</code>, and open it in your editor. One folder per project keeps things tidy.</li>
+  <li><b>Create a virtual environment</b> inside the folder: <code>python -m venv .venv</code>. It gives the project its own private set of packages.</li>
+  <li><b>Activate it.</b> You will see <code>(.venv)</code> at the start of your terminal line (commands are in the VS Code section).</li>
+  <li><b>Upgrade pip:</b> <code>python -m pip install --upgrade pip</code>.</li>
+  <li><b>Install the packages you need:</b> <code>pip install numpy pandas</code>.</li>
+  <li><b>Save them</b> so others (and future you) can rebuild the same environment: <code>pip freeze &gt; requirements.txt</code>.</li>
+  <li><b>Select the interpreter</b> in your editor so it uses <code>.venv</code> and not the system Python.</li>
+  <li><b>Run a test file</b> (<code>print("Hello, Python!")</code>) and add <code>.venv/</code> to <code>.gitignore</code> if you use Git.</li>
+ </ol>
+
+ <h3 id="env-colab">☁️ Google Colab: Python in the browser, nothing to install</h3>
+ <p class="explain">Colab (colab.research.google.com) runs notebooks on Google's servers. You need only a Google account. A notebook is made of <b>code cells</b> (run Python) and <b>text cells</b> (notes).</p>
+ <ol class="intro-list">
+  <li>Open Colab and choose <b>File → New notebook</b> (or open any <code>.ipynb</code> from Drive or GitHub).</li>
+  <li>Type code in a cell and press <b>Shift + Enter</b> (or click the ▶ button) to run it. The output appears under the cell.</li>
+  <li>Use <b>Runtime → Change runtime type</b> if you want a GPU or TPU for machine-learning lessons.</li>
+  <li>Click the folder icon on the left to <b>upload files</b>. They live in <code>/content</code> and disappear when the session ends.</li>
+ </ol>
+ <p class="explain"><b>Install packages with pip.</b> Many popular packages are already installed. For others, put <code>!</code> or <code>%</code> in front of the command, then restart the session if Colab asks:</p>
+ <pre class="env-code"># Colab cell
+!pip install requests rich      # "!" runs a shell command
+%pip install pandas==2.2.2       # "%pip" installs into the running notebook
+
+# check what is installed
+!pip list | grep -i pandas
+
+import requests, rich
+print("Ready!", requests.__version__)</pre>
+ <p class="explain"><b>Keep your files safe</b> by mounting Google Drive, and store passwords or API keys in Colab's <b>Secrets</b> (key icon in the left panel) instead of typing them in the notebook:</p>
+ <pre class="env-code">from google.colab import drive
+drive.mount('/content/drive')        # your files appear under /content/drive/MyDrive
+
+from google.colab import userdata
+api_key = userdata.get('MY_API_KEY') # secret you saved in the Secrets panel</pre>
+ <div class="note">Colab sessions are temporary. Save the notebook (File → Save), keep data in Drive, and list your installs in the first cell so you can re-run everything quickly.</div>
+
+ <h3 id="env-gemini">✨ Use Gemini to explain and fix code</h3>
+ <p class="explain">Colab has Gemini built in. Menu names change from time to time, so look for the <b>Gemini</b> / sparkle ✨ button in the notebook toolbar and on the cell toolbar.</p>
+ <ul class="intro-list">
+  <li><b>Fix an error:</b> when a cell fails, Colab can offer to explain the error and suggest a fix. Read the suggestion, accept it only if you understand it, and re-run the cell.</li>
+  <li><b>Generate code:</b> open the Gemini chat or the “generate” prompt in a cell and describe what you want in plain English.</li>
+  <li><b>Explain code:</b> select a cell and ask “Explain this code line by line”.</li>
+  <li><b>In VS Code:</b> the “Gemini Code Assist” extension provides chat and code suggestions inside the editor (sign-in required). You can also paste code and the full error message into the Gemini app.</li>
+ </ul>
+ <p class="explain">A good prompt includes <b>the code, the exact error and what you expected</b>:</p>
+ <pre class="env-code">I am learning Python 3.12 in Google Colab.
+Here is my code:
+    scores = [90, 85, "78"]
+    print(sum(scores) / len(scores))
+
+I get this error:
+    TypeError: unsupported operand type(s) for +: 'int' and 'str'
+
+I expected the average score. Please explain the cause in simple words,
+show the corrected code, and tell me how to avoid this mistake.</pre>
+ <div class="note">Always read and test AI suggestions. Never paste passwords, API keys or private data into any AI chat.</div>
+
+ <h3 id="env-vscode">💻 VS Code: virtual environment (venv) + requirements.txt</h3>
+ <ol class="intro-list">
+  <li>Install <b>Python</b> (python.org) and <b>Visual Studio Code</b> (code.visualstudio.com).</li>
+  <li>In VS Code open the <b>Extensions</b> panel and install <b>Python</b> (by Microsoft). Optionally add <b>Jupyter</b> for notebooks.</li>
+  <li><b>File → Open Folder…</b> and choose your project folder. Open the terminal with <b>Terminal → New Terminal</b>.</li>
+ </ol>
+ <p class="explain"><b>Create and activate the virtual environment</b> (run these in the VS Code terminal):</p>
+ <pre class="env-code"># 1. create the environment in a folder called .venv
+python -m venv .venv            # macOS/Linux: python3 -m venv .venv
+
+# 2. activate it
+.venv\Scripts\activate          # Windows (PowerShell / Command Prompt)
+source .venv/bin/activate       # macOS / Linux
+
+# 3. you should now see (.venv) at the start of the prompt
+python -m pip install --upgrade pip
+
+# 4. leave the environment when you are done
+deactivate</pre>
+ <div class="note">Windows PowerShell blocks scripts? Run <code>Set-ExecutionPolicy -Scope Process RemoteSigned</code> once in that terminal window, then activate again.</div>
+ <p class="explain"><b>Tell VS Code to use it:</b> press <b>Ctrl + Shift + P</b> (<b>Cmd + Shift + P</b> on Mac), type <b>Python: Select Interpreter</b>, and choose the one that shows <code>.venv</code>. The bottom-right status bar shows the active interpreter.</p>
+ <p class="explain"><b>Install packages and record them in requirements.txt:</b></p>
+ <pre class="env-code">pip install requests pandas matplotlib
+
+# save the exact versions you installed
+pip freeze &gt; requirements.txt
+
+# on another computer (or after cloning a repo): rebuild the same environment
+python -m venv .venv
+.venv\Scripts\activate          # or: source .venv/bin/activate
+pip install -r requirements.txt</pre>
+ <p class="explain"><b>Example requirements.txt:</b></p>
+ <pre class="env-code">requests==2.32.3
+pandas==2.2.2
+matplotlib==3.9.2</pre>
+ <p class="explain"><b>Run your code:</b> create <code>main.py</code>, then click the ▶ Run button at the top right, or type <code>python main.py</code> in the terminal. Add a <code>.gitignore</code> file containing <code>.venv/</code> so the environment folder is not uploaded to GitHub; share <code>requirements.txt</code> instead.</p>
+
+ <h3 id="env-other">🧰 Other IDE and environment options</h3>
+ <div class="env-grid">
+  <div class="env-card"><h4>PyCharm</h4><p>Create a <b>New Project</b> and PyCharm creates a venv for you. Change it in <b>Settings → Project → Python Interpreter</b>. Install packages from the same screen with the “+” button. The Community edition is free.</p></div>
+  <div class="env-card"><h4>Jupyter Lab / Notebook</h4><p>Notebooks on your own computer.</p><pre class="env-code">pip install jupyterlab
+jupyter lab</pre></div>
+  <div class="env-card"><h4>Anaconda / conda</h4><p>Popular for data science; manages Python versions and packages together.</p><pre class="env-code">conda create -n myenv python=3.12
+conda activate myenv
+conda install numpy pandas
+conda env export &gt; environment.yml</pre></div>
+  <div class="env-card"><h4>uv (fast modern tool)</h4><p>Creates environments and installs packages very quickly.</p><pre class="env-code">pip install uv
+uv venv
+uv pip install -r requirements.txt</pre></div>
+  <div class="env-card"><h4>Spyder, Thonny, IDLE</h4><p>Beginner-friendly desktop editors. Thonny and IDLE come with a simple setup and are good for first lessons.</p></div>
+  <div class="env-card"><h4>Cloud IDEs</h4><p>GitHub Codespaces, Replit and similar services give you a full editor in the browser with Python ready to run.</p></div>
+ </div>
+
+ <h3>⚖️ Which one should I choose?</h3>
+ <div class="env-table-wrap"><table class="env-table">
+  <tr><th>Option</th><th>Best for</th><th>Install needed</th><th>Isolated packages</th></tr>
+  <tr><td>Google Colab</td><td>Learning, data science, GPUs, quick sharing</td><td>None</td><td>Per notebook session</td></tr>
+  <tr><td>VS Code + venv</td><td>Real projects, scripts, web apps</td><td>Python + VS Code</td><td>Yes (venv per project)</td></tr>
+  <tr><td>PyCharm</td><td>Larger projects with strong tooling</td><td>PyCharm (+ Python)</td><td>Yes (automatic venv)</td></tr>
+  <tr><td>Jupyter</td><td>Notebooks on your own computer</td><td>Python + Jupyter</td><td>With venv or conda</td></tr>
+  <tr><td>Anaconda / conda</td><td>Data science and machine learning</td><td>Anaconda or Miniconda</td><td>Yes (conda env)</td></tr>
+ </table></div>
+
+ <h3 id="env-trouble">🩹 Troubleshooting</h3>
+ <ul class="intro-list">
+  <li><b>“python is not recognized” / “command not found”:</b> reinstall Python with “Add to PATH” ticked, or try <code>py</code> (Windows) or <code>python3</code> (macOS/Linux).</li>
+  <li><b>ModuleNotFoundError after installing:</b> you installed into a different Python. Activate <code>.venv</code>, select the same interpreter in your editor, and use <code>python -m pip install package</code>.</li>
+  <li><b>Package works in the terminal but not in the notebook:</b> select the matching kernel/interpreter, or in Colab use <code>%pip install</code> and restart the session.</li>
+  <li><b>Version conflicts:</b> create a fresh venv for the project and install from <code>requirements.txt</code>.</li>
+  <li><b>Always check which Python you use:</b> <code>python -c "import sys; print(sys.executable)"</code></li>
+ </ul>
+ <p class="small">Tip: the lessons on this page run in your browser with Pyodide, so you can learn first and set up a full environment when you are ready for bigger projects.</p>
 </section>
 <div id="quizNav" aria-label="Quiz navigation"></div>
 </main></div>
@@ -377,7 +537,7 @@ function highlightPython(source){
 }
 function showIntro(){
  $("introContent").style.display="block";
- $("lessonContent").style.display="none";$("quizContent").style.display="none";$("quizNav").innerHTML="";$("quizTab").classList.remove("active");
+ $("lessonContent").style.display="none";$("quizContent").style.display="none";$("quizNav").innerHTML="";$("quizTab").classList.remove("active");$("envContent").style.display="none";$("envTab").classList.remove("active");
  $("introTab").classList.add("active");
  $("title").textContent="Introduction to Python";
  $("subtitle").textContent="Discover Python's history, ecosystem, real-world value, and where to run your code.";
@@ -397,7 +557,7 @@ function renderNav(filter=""){
 }
 function show(i){
  $("introContent").style.display="none";
- $("quizContent").style.display="none";$("quizNav").innerHTML="";$("quizTab").classList.remove("active");
+ $("quizContent").style.display="none";$("quizNav").innerHTML="";$("quizTab").classList.remove("active");$("envContent").style.display="none";$("envTab").classList.remove("active");
  $("lessonContent").style.display="block";
  $("introTab").classList.remove("active");
  current=Math.max(0,Math.min(lessons.length-1,i));const l=lessons[current];
@@ -462,7 +622,7 @@ themeSelect.addEventListener("change",()=>{
 const quizQuestions=[{"module": "First steps", "q": "Which symbol starts a single-line comment in Python?", "opts": ["//", "#", "<!--", ";"], "a": 1, "hint": "Python uses a hash mark for comments."}, {"module": "First steps", "q": "Which function displays text in the console?", "opts": ["input()", "print()", "type()", "show()"], "a": 1, "hint": "Think of the built-in function used in the first Python example."}, {"module": "First steps", "q": "Which is a valid variable name?", "opts": ["2score", "student-name", "student_name", "class"], "a": 2, "hint": "Python names can use letters, digits and underscores, but cannot start with a digit or use keywords."}, {"module": "First steps", "q": "What does type(3.5) return?", "opts": ["int", "str", "float", "bool"], "a": 2, "hint": "A decimal number belongs to the floating-point type."}, {"module": "First steps", "q": "Which value is a Boolean?", "opts": ["'True'", "True", "1.0", "None"], "a": 1, "hint": "A Boolean literal is not wrapped in quotation marks."}, {"module": "First steps", "q": "What is the result of 8 // 3?", "opts": ["2", "2.66", "3", "1"], "a": 0, "hint": "Floor division returns the whole-number quotient."}, {"module": "Input & decisions", "q": "What type does input() return by default?", "opts": ["int", "float", "str", "bool"], "a": 2, "hint": "Keyboard input arrives as text."}, {"module": "Input & decisions", "q": "Which converts text '42' to an integer?", "opts": ["str('42')", "int('42')", "float('42')", "bool('42')"], "a": 1, "hint": "Use the built-in conversion function for whole numbers."}, {"module": "Input & decisions", "q": "Which keyword checks another condition after if?", "opts": ["otherwise", "elseif", "elif", "then"], "a": 2, "hint": "Python uses a shortened keyword for 'else if'."}, {"module": "Input & decisions", "q": "When does the else block run?", "opts": ["When if is true", "When no preceding condition is true", "Always", "Only after a loop"], "a": 1, "hint": "Else handles the remaining case."}, {"module": "Input & decisions", "q": "What does 5 > 3 and 2 < 1 evaluate to?", "opts": ["True", "False", "2", "Error"], "a": 1, "hint": "Both comparisons must be true for and to return True."}, {"module": "Input & decisions", "q": "Which operator tests equality?", "opts": ["=", "==", "!=", "is not"], "a": 1, "hint": "Assignment and equality comparison use different symbols."}, {"module": "Loops & control", "q": "What values are produced by range(1, 4)?", "opts": ["1, 2, 3", "1, 2, 3, 4", "0, 1, 2, 3", "2, 3, 4"], "a": 0, "hint": "The stop value is excluded."}, {"module": "Loops & control", "q": "Which loop is commonly used to iterate over a list?", "opts": ["for", "if", "def", "try"], "a": 0, "hint": "Choose the loop designed to visit each item in a sequence."}, {"module": "Loops & control", "q": "What does break do?", "opts": ["Skips one iteration", "Exits the nearest loop", "Restarts the loop", "Does nothing"], "a": 1, "hint": "It stops loop execution immediately."}, {"module": "Loops & control", "q": "What does continue do?", "opts": ["Ends the program", "Exits every loop", "Skips to the next iteration", "Defines an empty function"], "a": 2, "hint": "It skips the remaining statements in the current iteration."}, {"module": "Loops & control", "q": "When does a while loop continue?", "opts": ["While its condition is true", "Exactly once", "Only over strings", "Until break is defined"], "a": 0, "hint": "A while loop repeatedly checks its condition."}, {"module": "Loops & control", "q": "What is pass used for?", "opts": ["A placeholder that does nothing", "To skip an iteration", "To stop a loop", "To return a value"], "a": 0, "hint": "It lets you write a syntactically valid empty block."}, {"module": "Functions", "q": "Which keyword defines a function?", "opts": ["func", "function", "def", "method"], "a": 2, "hint": "Python function definitions begin with a three-letter keyword."}, {"module": "Functions", "q": "What does return do?", "opts": ["Prints a value only", "Sends a result back to the caller", "Repeats the function", "Imports a module"], "a": 1, "hint": "It provides the function's result to the calling code."}, {"module": "Functions", "q": "In def greet(name):, what is name?", "opts": ["A parameter", "A return value", "A module", "A class"], "a": 0, "hint": "The variable in the function definition receives the argument."}, {"module": "Data structures", "q": "Which collection is ordered and mutable?", "opts": ["tuple", "list", "set", "frozenset"], "a": 1, "hint": "This collection supports operations such as append()."}, {"module": "Data structures", "q": "Which collection is immutable?", "opts": ["list", "dict", "tuple", "set"], "a": 2, "hint": "This sequence cannot be changed after creation."}, {"module": "Data structures", "q": "What is a key property of a set?", "opts": ["Allows duplicate values", "Stores key-value pairs", "Stores unique elements", "Always preserves sorting"], "a": 2, "hint": "A set removes duplicate elements."}, {"module": "Data structures", "q": "How do you access the value for key 'name' in person?", "opts": ["person.name", "person['name']", "person(name)", "person->name"], "a": 1, "hint": "Dictionary values are retrieved using square brackets with a key."}, {"module": "Data structures", "q": "Which list method adds one item to the end?", "opts": ["add()", "insert_end()", "append()", "push_back()"], "a": 2, "hint": "This common list method adds a single element at the end."}, {"module": "Strings & collections", "q": "What does 'Python'[0:3] produce?", "opts": ["Pyt", "yth", "Python", "Py"], "a": 0, "hint": "Slicing includes the start index and excludes the stop index."}, {"module": "Strings & collections", "q": "Which method converts a string to lowercase?", "opts": ["lower()", "small()", "casefolded()", "down()"], "a": 0, "hint": "It is the opposite of upper()."}, {"module": "Strings & collections", "q": "What does len('hello') return?", "opts": ["4", "5", "6", "hello"], "a": 1, "hint": "len() counts the characters."}, {"module": "Strings & collections", "q": "What does [x*x for x in [1,2,3]] create?", "opts": ["[1,2,3]", "[1,4,9]", "[2,4,6]", "9"], "a": 1, "hint": "A list comprehension evaluates the expression for each item."}, {"module": "Strings & collections", "q": "Which operator checks whether 'a' occurs in 'cat'?", "opts": ["has", "in", "contains", "within"], "a": 1, "hint": "Python uses a membership operator."}, {"module": "OOP", "q": "What is a class?", "opts": ["An object instance", "A blueprint for creating objects", "A loop", "A package installer"], "a": 1, "hint": "Classes define the structure and behavior of instances."}, {"module": "OOP", "q": "Which special method commonly initializes a new instance?", "opts": ["__start__", "__newclass__", "__init__", "constructor()"], "a": 2, "hint": "This double-underscore method initializes instance attributes."}, {"module": "OOP", "q": "What does self refer to in an instance method?", "opts": ["The parent class", "The current instance", "The module", "The return value"], "a": 1, "hint": "It provides access to the current object's attributes and methods."}, {"module": "OOP", "q": "What is inheritance?", "opts": ["Hiding data", "A class deriving features from another class", "Creating a loop", "Overloading a variable"], "a": 1, "hint": "A child class can reuse or extend a parent class."}, {"module": "OOP", "q": "What is polymorphism?", "opts": ["One interface with different implementations", "A private variable", "A file mode", "A package name"], "a": 0, "hint": "Different object types can respond to the same method call."}, {"module": "OOP", "q": "What is encapsulation?", "opts": ["Combining data and methods while controlling access", "Copying a list", "Importing a module", "Repeating a function"], "a": 0, "hint": "It groups state and behavior and manages access to internal details."}, {"module": "Files & errors", "q": "Which mode opens a file for reading?", "opts": ["w", "a", "r", "x"], "a": 2, "hint": "The read mode is represented by the first letter of 'read'."}, {"module": "Files & errors", "q": "What does mode 'w' do?", "opts": ["Reads only", "Writes and truncates an existing file", "Appends only", "Opens only binary files"], "a": 1, "hint": "Write mode creates or replaces file contents."}, {"module": "Files & errors", "q": "Why use with open(...) as file?", "opts": ["It automatically manages closing the file", "It encrypts the file", "It installs a package", "It catches every error"], "a": 0, "hint": "A context manager handles resource cleanup."}, {"module": "Files & errors", "q": "Which block handles an exception?", "opts": ["try", "except", "finally", "else"], "a": 1, "hint": "The handler block names the exception-handling path."}, {"module": "Imports & packages", "q": "Which statement imports the math module?", "opts": ["include math", "using math", "import math", "require(math)"], "a": 2, "hint": "Python uses the import keyword."}, {"module": "Imports & packages", "q": "What does import pandas as pd do?", "opts": ["Renames the installed package", "Creates the alias pd for pandas", "Installs pandas", "Imports only DataFrame"], "a": 1, "hint": "The as keyword assigns a shorter local name."}, {"module": "Imports & packages", "q": "Which command installs a package from a terminal?", "opts": ["import pandas", "pip install pandas", "python pandas", "from pandas install"], "a": 1, "hint": "Package installation is performed with pip from a shell or notebook command."}, {"module": "Imports & packages", "q": "What does from math import sqrt do?", "opts": ["Imports the sqrt name from math", "Installs math", "Imports every Python package", "Creates a math class"], "a": 0, "hint": "This syntax imports a selected name from a module."}, {"module": "Imports & packages", "q": "What is a Python module?", "opts": ["A single Python file containing code", "A database server", "A loop type", "A variable naming style"], "a": 0, "hint": "Modules commonly package reusable code in a .py file."}, {"module": "Python libraries", "q": "Which library is commonly imported as np?", "opts": ["Pandas", "NumPy", "Matplotlib", "Seaborn"], "a": 1, "hint": "The conventional alias begins with 'n'."}, {"module": "Python libraries", "q": "Which Pandas object is a labeled two-dimensional table?", "opts": ["Series", "DataFrame", "ndarray", "Figure"], "a": 1, "hint": "It is the core table structure in Pandas."}, {"module": "Python libraries", "q": "Which Matplotlib interface is commonly imported as plt?", "opts": ["matplotlib.pyplot", "matplotlib.table", "matplotlib.data", "matplotlib.graph"], "a": 0, "hint": "The plotting interface is usually imported with this submodule."}, {"module": "Python libraries", "q": "Which library is used for classical machine learning estimators?", "opts": ["Scikit-learn", "FastAPI", "Seaborn", "PyPDF"], "a": 0, "hint": "It provides tools such as classifiers, regressors and preprocessing."}, {"module": "Python libraries", "q": "Which framework is strongly associated with tensors and autograd?", "opts": ["PyTorch", "Pandas", "Matplotlib", "FastAPI"], "a": 0, "hint": "Its core package is conventionally imported as torch."}, {"module": "Python libraries", "q": "Which package is widely used to build pretrained NLP/GenAI model workflows?", "opts": ["Transformers", "NumPy", "OpenPyXL", "Flask-Login"], "a": 0, "hint": "Hugging Face's package has this name."}, {"module": "Functions", "q": "What happens if a function has no explicit return statement?", "opts": ["It returns None", "It returns False", "It repeats forever", "It raises SyntaxError"], "a": 0, "hint": "Python functions without a return statement produce a default value."}, {"module": "Functions", "q": "Which call uses a keyword argument?", "opts": ["area(4, 5)", "area(width=4, height=5)", "area(4)", "area()"], "a": 1, "hint": "A keyword argument names the parameter in the call."}, {"module": "Functions", "q": "Which parameter accepts extra positional arguments?", "opts": ["**kwargs", "*args", "&args", "...args"], "a": 1, "hint": "A single asterisk collects extra positional arguments into a tuple."}, {"module": "Data structures", "q": "Which method removes and returns an item from a dictionary by key?", "opts": ["pop()", "append()", "extend()", "sort()"], "a": 0, "hint": "Dictionaries have a removal method that returns the removed value."}, {"module": "Strings & collections", "q": "What does the expression 'ha' * 3 produce?", "opts": ["hahaha", "ha3", "ha ha ha ha", "Error"], "a": 0, "hint": "The multiplication operator repeats a string."}, {"module": "Imports & packages", "q": "What does pip freeze commonly display?", "opts": ["Installed packages and versions", "Python comments", "All files in a folder", "Only built-in modules"], "a": 0, "hint": "It reports packages installed in the current environment."}, {"module": "Files & errors", "q": "Which block runs whether an exception occurs or not?", "opts": ["except", "else", "finally", "raise"], "a": 2, "hint": "This cleanup-oriented block executes after try/except processing."}, {"module": "Files & errors", "q": "What does the 'a' file mode do?", "opts": ["Append to a file", "Read a file", "Delete a file", "Rename a file"], "a": 0, "hint": "Append mode adds new content at the end."}];
 let quizMode="practice", quizIndex=0, quizAnswers={}, quizSubmitted=false, quizHintOpen=false;
 function showQuiz(){
- $("introContent").style.display="none";$("lessonContent").style.display="none";$("quizContent").style.display="block";
+ $("introContent").style.display="none";$("lessonContent").style.display="none";$("envContent").style.display="none";$("envTab").classList.remove("active");$("quizContent").style.display="block";
  $("introTab").classList.remove("active");$("quizTab").classList.add("active");
  $("title").textContent="Python Quiz";$("subtitle").textContent="Practice, test your knowledge, and track your score.";
  $("progressText").textContent="60-question assessment";renderQuiz();
@@ -558,6 +718,21 @@ function downloadCertificate(){
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`Python-Certificate-${name.replace(/[^A-Za-z0-9]+/g,"-")}.pdf`;
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
+function showEnv(){
+ $("introContent").style.display="none";$("lessonContent").style.display="none";$("quizContent").style.display="none";$("quizNav").innerHTML="";
+ $("envContent").style.display="block";
+ $("introTab").classList.remove("active");$("quizTab").classList.remove("active");$("envTab").classList.add("active");
+ $("title").textContent="Environment Setup";$("subtitle").textContent="Prepare Python on Google Colab, VS Code and other IDEs, with pip, venv and requirements.txt.";
+ $("progressText").textContent="Environment setup";$("progress").style.width="0%";
+ renderNav($("search").value);window.scrollTo({top:0,behavior:"smooth"});
+}
+$("envTab").onclick=showEnv;
+document.querySelectorAll("#envContent .env-chips button").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});
+document.querySelectorAll("#envContent pre.env-code").forEach(pre=>{
+ const txt=pre.textContent;const btn=document.createElement("button");btn.className="copy-btn";btn.textContent="Copy";
+ btn.onclick=async()=>{try{await navigator.clipboard.writeText(txt);btn.textContent="Copied ✓";}catch(e){const r=document.createRange();r.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent="Press Ctrl+C";}setTimeout(()=>btn.textContent="Copy",1800);};
+ pre.insertBefore(btn,pre.firstChild);
+});
 $("quizTab").onclick=showQuiz;
 $("practiceMode").onclick=()=>setQuizMode("practice");
 $("examMode").onclick=()=>setQuizMode("quiz");
