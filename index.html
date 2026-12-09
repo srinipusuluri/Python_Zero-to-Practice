@@ -292,14 +292,25 @@ function lessonHeader(l){
 }
 function fullCode(l){return lessonHeader(l)+l.c;}
 function highlightPython(source){
- return source.split("\n").map(line=>{
-  const trimmed=line.trimStart();
-  if(trimmed.startsWith("#")){
-   const cls=trimmed.includes("LESSON:")||trimmed.includes("VARIABLE DECLARATION")||trimmed.includes("DATA TYPES:")||trimmed.includes("OPERATORS:")||trimmed.includes("NUMPY:")||trimmed.includes("PANDAS:")||trimmed.includes("MATPLOTLIB:")||trimmed.includes("SCIKIT-LEARN:")||trimmed.includes("TENSORFLOW:")||trimmed.includes("PYTORCH:")||trimmed.includes("----")?"lesson-header":"comment";
-   return `<span class="${cls}">${esc(line)}</span>`;
+  const headerWords=["LESSON:","VARIABLE DECLARATION","DATA TYPES:","OPERATORS:","NUMPY:","PANDAS:","MATPLOTLIB:","SCIKIT-LEARN:","TENSORFLOW:","PYTORCH:","----"];
+  // Find the first # that is not inside a string literal
+  function commentStart(line){
+   let q=null;
+   for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(q){ if(ch==="\\"){i++;} else if(ch===q){q=null;} }
+    else if(ch==='"'||ch==="'"){q=ch;}
+    else if(ch==="#"){return i;}
+   }
+   return -1;
   }
-  return esc(line);
- }).join("\n");
+  return source.split("\n").map(line=>{
+   const idx=commentStart(line);
+   if(idx<0) return esc(line);
+   const code=line.slice(0,idx), note=line.slice(idx);
+   const isHeader=code.trim()===""&&headerWords.some(w=>note.includes(w));
+   return esc(code)+`<span class="${isHeader?"lesson-header":"comment"}">${esc(note)}</span>`;
+  }).join("\n");
 }
 function showIntro(){
  $("introContent").style.display="block";
