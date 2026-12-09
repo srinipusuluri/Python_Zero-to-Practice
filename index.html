@@ -122,10 +122,10 @@ body[data-theme="light"] .comment{color:#087b4b}
 .env-steps li{margin:10px 0}
 .path-wrap{margin:0 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
 .path-wrap h3{margin:0 0 4px!important}
-.path-scroll{overflow-x:auto;padding:6px 0}
-#pathDiagram{min-width:1500px}
-#pathDiagram svg{max-width:none!important;height:auto}
-.path-fallback{display:flex;gap:10px;min-width:1500px}
+.path-scroll{padding:6px 0}
+#pathDiagram{display:flex;justify-content:center}
+#pathDiagram svg{max-width:min(100%,540px)!important;height:auto}
+.path-fallback{display:flex;flex-direction:column;gap:10px;width:100%}
 .path-fallback div{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;background:var(--panel)}
 
 .group-focus{font-size:12px;line-height:1.4;color:var(--muted);margin:-2px 4px 8px}
@@ -157,7 +157,7 @@ body[data-theme="light"] .comment{color:#087b4b}
 <section class="card" id="introContent" style="display:none">
   <div class="path-wrap">
    <h3>🗺️ Python Learning Path</h3>
-   <p class="small">Follow the steps from left to right. Estimates assume about 1–2 hours of study per day; go faster or slower as you need.</p>
+   <p class="small">Follow the steps from top to bottom. Estimates assume about 1–2 hours of study per day; go faster or slower as you need.</p>
    <div class="path-scroll"><div id="pathDiagram" aria-label="Python learning path diagram"></div></div>
    <p class="small" id="pathTotal"></p>
   </div>
@@ -583,7 +583,7 @@ const pathSteps=[
 const pathTotalDays=pathSteps.reduce((a,x)=>a+x.days,0);
 function pathMermaidSource(){
  const nodes=pathSteps.map((x,i)=>`N${i}["<b>${x.n}</b><br/>(${x.ref})<br/>⏱ ${x.days} day${x.days>1?"s":""}"]:::${x.cls}`);
- return "flowchart LR\n  "+nodes.join(" --> ")+"\n"+
+ return "flowchart TB\n  "+nodes.join(" --> ")+"\n"+
  "  classDef s1 fill:#fde68a,stroke:#b45309,color:#1f2937,stroke-width:2px\n"+
  "  classDef s2 fill:#bbf7d0,stroke:#15803d,color:#1f2937,stroke-width:2px\n"+
  "  classDef s3 fill:#a5f3fc,stroke:#0e7490,color:#1f2937,stroke-width:2px\n"+
@@ -600,7 +600,7 @@ async function drawLearningPath(){
  $("pathTotal").textContent=`Total: about ${pathTotalDays} days (≈ ${Math.round(pathTotalDays/7)} weeks).`;
  try{
   if(!window.mermaid){await new Promise((ok,fail)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";sc.onload=ok;sc.onerror=fail;document.head.appendChild(sc);});}
-  mermaid.initialize({startOnLoad:false,securityLevel:"loose",theme:"base",flowchart:{htmlLabels:true,wrappingWidth:230,nodeSpacing:30,rankSpacing:36,padding:14,curve:"basis"},themeVariables:{fontSize:"15px"}});
+  mermaid.initialize({startOnLoad:false,securityLevel:"loose",theme:"base",flowchart:{htmlLabels:true,wrappingWidth:420,nodeSpacing:20,rankSpacing:30,padding:14,curve:"basis"},themeVariables:{fontSize:"15px"}});
   const {svg}=await mermaid.render("pathSvg",pathMermaidSource());
   box.innerHTML=svg;
  }catch(e){
